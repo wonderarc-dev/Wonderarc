@@ -1,0 +1,32 @@
+# Externer Verfügbarkeits-Check (B6). Gehört nach loop-agents/loop/.github/workflows/uptime.yml
+# (öffentliches Repo: Actions-Minuten kostenlos, kein neues Konto, keine Karte).
+# Alarm: schlägt ein Lauf fehl, schickt GitHub eine Mail an den Besitzer des Workflows
+# (Einstellung: github.com/settings/notifications → Actions → "Failed workflows only").
+name: uptime
+on:
+  schedule:
+    - cron: "*/10 * * * *" # GitHub-Cron kann bei Last 5–15 min später laufen; für 1 VPS reicht das
+  workflow_dispatch:
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Dienste prüfen
+        run: |
+          fehler=0
+          # Name | URL | erlaubte Statuscodes (Regex)
+          # Auth antwortet ohne apikey mit 401: das beweist, dass Kong+GoTrue-Route leben (kein 5xx/Timeout).
+          # Updates-Feed antwortet mit 302 auf GitHub-Releases; -L folgt und muss 200 liefern.
+          while IFS='|' read -r name url ok; do
+            code=$(curl -sL -o /dev/null -m 20 --retry 2 --retry-delay 5 -w '%{http_code}' "$url" || echo 000)
+            if [[ "$code" =~ ^($ok)$ ]]; then echo "OK    $name $code"; else echo "::error::FEHLT $name $url -> $code"; fehler=1; fi
+          done <<'LISTE'
+          api|https://api.loopagents.app/|200
+          auth|https://auth.loopagents.app/auth/v1/settings|200|401
+          stimme|https://voice-turn.srv1557587.hstgr.cloud/healthz|200
+          updates|https://updates.loopagents.app/mac/latest-mac.yml|200
+          landing|https://loopagents.app/|200
+          LISTE
+          exit $fehler

@@ -1,4 +1,4 @@
-# Externer Verfügbarkeits-Check (B6). Gehört nach loop-agents/loop/.github/workflows/uptime.yml
+# Externer Verfügbarkeits-Check (B6). Gehört nach wonderarc-dev/Wonderarc/.github/workflows/uptime.yml
 # (öffentliches Repo: Actions-Minuten kostenlos, kein neues Konto, keine Karte).
 # Alarm: schlägt ein Lauf fehl, schickt GitHub eine Mail an den Besitzer des Workflows
 # (Einstellung: github.com/settings/notifications → Actions → "Failed workflows only").
@@ -23,10 +23,10 @@ jobs:
             code=$(curl -sL -o /dev/null -m 20 --retry 2 --retry-delay 5 -w '%{http_code}' "$url" || echo 000)
             if [[ "$code" =~ ^($ok)$ ]]; then echo "OK    $name $code"; else echo "::error::FEHLT $name $url -> $code"; fehler=1; fi
           done <<'LISTE'
-          api|https://api.loopagents.app/|200
-          auth|https://auth.loopagents.app/auth/v1/settings|200|401
+          api|https://api.wonderarc.dev/api/health|200
+          auth|https://auth.wonderarc.dev/auth/v1/settings|200|401
           stimme|https://voice-turn.srv1557587.hstgr.cloud/healthz|200
           updates|https://updates.loopagents.app/mac/latest-mac.yml|200
-          landing|https://loopagents.app/|200
+          landing|https://wonderarc.dev/|200
           LISTE
           exit $fehler

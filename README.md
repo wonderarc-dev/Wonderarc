@@ -2,7 +2,7 @@
 
 Loop is a desktop app for macOS (Apple Silicon) that keeps your agents in one place: Claude, Codex and your own Loop agents, a shared Brain, voice and background work.
 
-**Website:** https://loopagents.app
+**Website:** https://wonderarc.dev
 
 ## Download
 

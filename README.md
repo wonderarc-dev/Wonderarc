@@ -20,12 +20,12 @@ Runs on your Mac, with your own Claude and Codex subscriptions.
 
 ## Screenshots
 
-Screenshots use demo data and show the German interface.
+Screenshots use demo data and show the English interface.
 
 | | |
 |---|---|
-| ![Chat with Codex that picks up a task from Claude Code and lists the decisions it found in the Brain](docs/images/chat.webp) | ![The Brain as a network of notes, decisions and projects](docs/images/brain.webp) |
-| **Chat.** Codex picks up where Claude Code stopped and starts from the decisions stored in the Brain. | **Brain.** Notes, decisions and project files as one network, shared by all your agents. |
+| ![Chat with Codex that picks up a task from Claude Code, lists the decisions it found in the Brain, with Sources and Team widgets next to the chat](docs/images/chat.webp) | ![The Brain with its file tree next to the network of notes, decisions and projects](docs/images/brain.webp) |
+| **Chat.** Codex picks up where Claude Code stopped and starts from the decisions stored in the Brain. Widgets next to the chat show the sources it used and who is working. | **Brain.** Folders and files on the left, the same notes, decisions and projects as one network on the right, shared by all your agents. |
 | ![Agent World: your agents as figures in a 3D office, one asks a question in a speech bubble](docs/images/agent-world.webp) | ![Wonder Talk: a voice call with a Wonderarc agent, Claude Code and Codex](docs/images/wonder-talk.webp) |
 | **Agent World.** See at a glance who is working, who is waiting and who needs you. | **Wonder Talk.** One call with several agents. Whoever is speaking is highlighted. |
 

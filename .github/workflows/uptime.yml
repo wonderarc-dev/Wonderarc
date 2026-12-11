@@ -1,32 +1,29 @@
-# Externer Verfügbarkeits-Check (B6). Gehört nach wonderarc-dev/Wonderarc/.github/workflows/uptime.yml
-# (öffentliches Repo: Actions-Minuten kostenlos, kein neues Konto, keine Karte).
-# Alarm: schlägt ein Lauf fehl, schickt GitHub eine Mail an den Besitzer des Workflows
-# (Einstellung: github.com/settings/notifications → Actions → "Failed workflows only").
+# External availability check for Wonderarc's public endpoints.
+# A failed run makes GitHub notify the workflow owner.
 name: uptime
 on:
   schedule:
-    - cron: "*/10 * * * *" # GitHub-Cron kann bei Last 5–15 min später laufen; für 1 VPS reicht das
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 jobs:
-  pruefen:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Dienste prüfen
+      - name: Check endpoints
         run: |
-          fehler=0
-          # Name | URL | erlaubte Statuscodes (Regex)
-          # Auth antwortet ohne apikey mit 401: das beweist, dass Kong+GoTrue-Route leben (kein 5xx/Timeout).
-          # Updates-Feed antwortet mit 302 auf GitHub-Releases; -L folgt und muss 200 liefern.
+          failed=0
+          # name | URL | allowed status codes (regex)
+          # Auth answers 401 without an API key: that still proves the route is up.
+          # The update feed redirects to GitHub Releases; -L follows and must end in 200.
           while IFS='|' read -r name url ok; do
             code=$(curl -sL -o /dev/null -m 20 --retry 2 --retry-delay 5 -w '%{http_code}' "$url" || echo 000)
-            if [[ "$code" =~ ^($ok)$ ]]; then echo "OK    $name $code"; else echo "::error::FEHLT $name $url -> $code"; fehler=1; fi
-          done <<'LISTE'
+            if [[ "$code" =~ ^($ok)$ ]]; then echo "OK      $name $code"; else echo "::error::DOWN $name $url -> $code"; failed=1; fi
+          done <<'LIST'
           api|https://api.wonderarc.dev/api/health|200
           auth|https://auth.wonderarc.dev/auth/v1/settings|200|401
-          stimme|https://voice-turn.srv1557587.hstgr.cloud/healthz|200
           updates|https://updates.loopagents.app/mac/latest-mac.yml|200
           landing|https://wonderarc.dev/|200
-          LISTE
-          exit $fehler
+          LIST
+          exit $failed

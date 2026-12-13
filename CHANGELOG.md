@@ -2,6 +2,25 @@
 
 What changed in each Wonderarc release, newest first. Downloads and SHA-256 checksums are on the [Releases](https://github.com/wonderarc-dev/Wonderarc/releases) page.
 
+## 0.1.37 (2026-12-13)
+
+**Calmer, faster and steerable.** The biggest update since the rename: you can talk to agents while they work, answers stop jumping, and your Claude and Codex subscriptions last longer.
+
+- **Steer agents while they work:** write to Codex during a run and it picks up your message at the next step instead of after it is done. `Enter` queues, `⌘↩` steers now; choose the default in Settings.
+- **Plan under the last message:** for longer tasks the agent's own plan ("Plan 2/5") shows below its latest message and disappears when it is done; move it into a widget to keep it in view.
+- **One-click handover:** when Claude Code or Codex hits its limit, continue the same session with the other one in the same repo, with a handover note.
+- **Calmer chat:** replies no longer change width or jump while they stream, and long answers stay complete.
+- **Lighter on your subscriptions:** Codex continues its thread per chat (better caching), screenshots are smaller, tool lists are about 40 % shorter, and repeated identical tool calls are stopped.
+- **New sidebar and window frame:** icons only with labels on hover, a cleaner title area without the bubble around the window buttons, full-screen aware, and a smooth glass wipe when switching tabs.
+- **Zentrale:** a "Today" tile with one tap per suggestion, compact widgets that size to their content, a calmer morning briefing, a calendar agenda across all your calendars, tiles you can resize from every edge, and file import progress right in the Zentrale.
+- **Sessions:** a proper full view and a tidier detail panel.
+- **Settings:** a clearer order, usage split by Claude, Codex and Wonderarc, shorter texts, and the Friends page loads reliably again.
+- **Upgrade:** one button opens all plans in a pop-up.
+- **Wonder Talk:** voice stays included in your weekly allowance, including the agent's thinking during a call; when something is blocked you see the actual reason.
+- **Brain:** finds short keywords and dates more reliably, searches inside file contents from the file tree, renders Markdown cleanly, and "Replaced" shows only recent changes.
+- **Notifications that arrive:** "Session waiting" is on by default, a forecast tells you how long your subscription will last at the current pace, a quiet card appears before meetings, and result banners are capped at three a day.
+- **Fixes:** a queued message could go to the wrong chat or repeat; renaming a Brain item could overwrite another item's text; prices no longer mention VAT (small business); downloads are now named Wonderarc.dmg.
+
 ## 0.1.36 (2026-12-10)
 
 **Loop is now Wonderarc.** Same app, new name: your account, chats, Brain and settings carry over unchanged.

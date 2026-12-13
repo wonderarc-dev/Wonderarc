@@ -2,6 +2,16 @@
 
 What changed in each Wonderarc release, newest first. Downloads and SHA-256 checksums are on the [Releases](https://github.com/wonderarc-dev/Wonderarc/releases) page.
 
+## 0.1.39 (2026-12-13)
+
+**A security update, and speaking a new agent into being now works.**
+
+- **Security update:** the web framework under the app and the Mac app's runtime are updated. This closes several known vulnerabilities, two of them critical. Please update.
+- **Speak it in, for real:** in **New agent**, say the name and what the agent should do, and Wonderarc fills in the fields in the background; no transcript in between. Dictation also no longer loses earlier words after a pause, in the dialog and in chat.
+- **"Always allow", hardened:** an approval is bound to the exact app, the exact command and folder, and is checked again right before every click. Confirmations show where a rule is saved, stopping a task or revoking an approval takes effect immediately, and sessions in Git worktrees keep "Always".
+- **A tighter Mac app:** local files no longer get extra rights inside the app.
+- **Database hardening:** internal database functions are protected against a known lookup trick.
+
 ## 0.1.38 (2026-12-13)
 
 **Set up agents by talking, and fewer interruptions.** Creating an agent is now one page you can fill in by voice, and "Always allow" finally means what it says.

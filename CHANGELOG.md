@@ -2,6 +2,16 @@
 
 What changed in each Wonderarc release, newest first. Downloads and SHA-256 checksums are on the [Releases](https://github.com/wonderarc-dev/Wonderarc/releases) page.
 
+## 0.1.38 (2026-12-13)
+
+**Set up agents by talking, and fewer interruptions.** Creating an agent is now one page you can fill in by voice, and "Always allow" finally means what it says.
+
+- **New agent on one page:** name, description, how it runs, model and voice on the left, a live preview on the right. Or press **Speak it in**, say what the agent should do, and Wonderarc fills in the fields (macOS dictation). You can correct anything before you create it.
+- **New agents can do everything from the start:** they read your whole Brain, including other agents' notes, and keep their own memory. Irreversible steps still ask first. You can change all of this later in the agent's settings.
+- **"Always allow" covers the whole app:** allowing clicks in an app now applies to clicking anywhere in that app, not just one spot. Buttons Wonderarc recognizes as send, delete or pay, and password fields, still ask every time. A permanent approval is confirmed once in a macOS dialog and can be revoked under Settings → Agents on your Mac.
+- **No more title bar:** the window's top bar is gone in every view. Content reaches the top, and you can still move the window by its top edge.
+- **Plainer model choice:** you see the model names and the provider's prices, without extra brand names in between.
+
 ## 0.1.37 (2026-12-13)
 
 **Calmer, faster and steerable.** The biggest update since the rename: you can talk to agents while they work, answers stop jumping, and your Claude and Codex subscriptions last longer.

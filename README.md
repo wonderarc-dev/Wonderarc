@@ -6,7 +6,7 @@ When Claude Code hits its limit, open Codex in the same repo. It already knows w
 
 Runs on your Mac, with your own Claude and Codex subscriptions.
 
-[Website](https://wonderarc.dev) · [Download](https://github.com/wonderarc-dev/Wonderarc/releases/latest) · [Release notes](CHANGELOG.md) · [Report a bug](https://github.com/wonderarc-dev/Wonderarc/issues/new/choose)
+[Website](https://wonderarc.dev) · [Release notes](CHANGELOG.md) · [Report a bug](https://github.com/wonderarc-dev/Wonderarc/issues/new/choose)
 
 ![Wonderarc: all Claude Code, Codex and Wonderarc sessions in one list, grouped by "needs you", "running" and "new"](docs/images/sessions.webp)
 
@@ -31,7 +31,7 @@ Screenshots use demo data and show the English interface.
 
 ## Become a beta tester
 
-Wonderarc is in beta. Sign up under **"Become a beta tester"** on [wonderarc.dev](https://wonderarc.dev).
+Wonderarc is in beta. Join the waitlist on [wonderarc.dev](https://wonderarc.dev).
 
 | Plan | Monthly | Yearly |
 |---|---|---|
@@ -43,9 +43,9 @@ No VAT charged (small business, §19 UStG).
 
 **Founder seats 1–30:** the normal yearly plan plus a 20-minute setup call with us. No discount.
 
-## Download
+## Getting Wonderarc
 
-The latest signed and notarized build is always under [Releases](https://github.com/wonderarc-dev/Wonderarc/releases/latest), or directly: [Wonderarc for Mac](https://wonderarc.dev).
+Wonderarc is in beta and currently available by invitation. Join the waitlist on [wonderarc.dev](https://wonderarc.dev) and we'll get in touch.
 
 - macOS 13 or later, Apple Silicon (arm64)
 - Signed with an Apple Developer ID and notarized by Apple
